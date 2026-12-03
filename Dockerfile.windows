@@ -1,0 +1,18 @@
+FROM rust:1-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 \
+    nsis zip ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN rustup target add x86_64-pc-windows-gnu
+ENV CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc
+ENV CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc
+ENV AR_x86_64_pc_windows_gnu=x86_64-w64-mingw32-ar
+WORKDIR /app
+COPY Cargo.toml Cargo.lock build.rs ./
+COPY vendor ./vendor
+COPY src ./src
+COPY assets ./assets
+# Compile tests as well; execution is reserved for a real Windows machine.
+RUN cargo test --locked --target x86_64-pc-windows-gnu --no-run \
+    && cargo build --locked --release --target x86_64-pc-windows-gnu --bins
+COPY packaging/windows.nsi packaging/windows.sh ./packaging/
+CMD ["sh", "packaging/windows.sh", "/artifacts"]

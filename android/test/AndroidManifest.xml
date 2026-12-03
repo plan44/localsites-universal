@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ch.plan44.localsites.test">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="LocalSites checks" />
+    <instrumentation android:name="ch.plan44.localsites.DeviceCheck" android:targetPackage="ch.plan44.localsites" />
+</manifest>

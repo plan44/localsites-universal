@@ -1,0 +1,9 @@
+target
+.toolchain
+shots
+artifacts
+.DS_Store
+android/.toolchain
+android/.signing
+android/.android
+android/build
