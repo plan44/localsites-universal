@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 default-run = "localsites"
 description = "A small, browse-only local website finder"
+license = "MIT"
 
 [features]
 default = ["desktop"]

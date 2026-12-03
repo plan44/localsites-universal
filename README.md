@@ -78,3 +78,9 @@ sh android/build.sh
 Output: `artifacts/LocalSites-0.1.0-android.apk` and its SHA-256 checksum. Requires Android 8/API 26+; one APK supports all architectures. No Gradle or NDK is needed.
 
 The first build creates a private key in `android/.signing/`. Back it up securely and reuse it for updates. To use an existing key, set `LOCALSITES_KEYSTORE` and `LOCALSITES_PASSWORD_FILE` before building. Increase `versionCode` in `android/AndroidManifest.xml` for each update. Never commit keys or passwords.
+
+## License
+
+LocalSites is [MIT licensed](LICENSE). Third-party components retain their own
+licenses; see [the dependency review](LICENSE-DEPENDENCIES.md) and
+[third-party notices](THIRD-PARTY-NOTICES.txt).
