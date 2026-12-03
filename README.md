@@ -1,8 +1,22 @@
-# LocalSites
+# LocalSites-universal
+
+## Introduction
+
+LocalSites-universal is based on my hand-crafted, years old [LocalSites apps for macOS and iOS](https://github.com/plan44/localSites), which allow quickly accessing the web interfaces of devices in the local network which advertise via DNS-SD. This is the case for many printers in general, and in particular my P44-xx devices.
+
+I wanted to provide this utility for Windows, Linux and Android users, too - so I asked [Craft Anything](https://getartcraft.com/apps/craft-anything): *I want the same tool for windows, android and linux. Shared codebase if possible, rust if possible.*
+
+Craft Anything had access to the original LocalSites sources and assets.
+
+Everything in this repo, except this first introduction in this README.md is 100% generated
+via Craft Anything, using Codex as both supervisor and worker AI agents.
+
+
+## How to build
 
 Run all commands from the repository root.
 
-## macOS
+### macOS
 
 Install Apple's command-line tools (`xcode-select --install`) and Rust (`brew install rust`). Then build for the current Mac architecture:
 
@@ -13,7 +27,7 @@ sh packaging/macos.sh
 Output: `artifacts/LocalSites.app` and `artifacts/LocalSites-macos-<arch>.zip`.
 The bundle is ad-hoc signed; public distribution requires Developer ID signing and notarization.
 
-## Windows x64
+### Windows x64
 
 Install Docker with Linux containers (and x86_64 emulation on ARM hosts), then run:
 
@@ -27,7 +41,7 @@ Output: `artifacts/LocalSites-0.1.0-windows-x64-setup.exe` and the matching port
 
 For a native Windows build, install Rust and the Visual Studio C++ build tools, then run `cargo build --locked --release` in PowerShell. Output: `target/release/localsites.exe`.
 
-## Linux
+### Linux
 
 Install Docker. Build Debian 12 packages for amd64:
 
@@ -49,7 +63,7 @@ cargo build --locked --release
 
 Output: `target/release/localsites`.
 
-## Android
+### Android
 
 Install JDK 17+, Android SDK command-line tools, `zip`, and OpenSSL. Set your SDK and JDK paths, accept SDK licenses, and install the required packages:
 
